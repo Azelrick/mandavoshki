@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101524">
+<meta name="description" content="Мандавошки онлайн. Создайте комнату для друзей или сыграйте с ботами.">
+<title>Мандавошки — настольная игра онлайн</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="brand" href="/" id="home"><span class="logo">✣</span> Мандавошки</a>
+  <nav><button class="quiet" data-rules>ⓘ <span>Как играть</span></button><button class="icon" id="sound" aria-label="Звук выключен" title="Звук">♩</button></nav>
+</div></header>
+<main class="wrap">
+<section class="intro" id="intro">
+  <div class="eyebrow"><i></i> НАСТОЛЬНАЯ ИГРА ОНЛАЙН</div>
+  <h1>Мандавошки<span>.</span></h1>
+  <p>Бросайте кубики, обгоняйте соперников и первыми доведите свои фишки до финиша.</p>
+</section>
+<div class="layout" id="layout">
+  <section class="arena" aria-label="Игровое поле">
+    <div class="arena-head"><div><span class="board-icon">▦</span><strong>Игровое поле</strong></div><span class="status" id="status"><i></i> Предпросмотр</span></div>
+    <div class="board-shell"><div id="board" class="board"></div></div>
+    <div class="arena-foot"><span>↺ <span>Против часовой · ⇥ сейв · ⇢ выход · ⌂ вход в Хату</span></span><div class="swatches" aria-label="Красный, зелёный, жёлтый, синий"><i></i><i></i><i></i><i></i></div></div>
+  </section>
+  <aside id="panel" class="panel" aria-label="Управление игрой"></aside>
+</div>
+<footer><span>Мандавошки · Настольная игра для 2–4 игроков</span><button class="quiet" data-rules>Правила игры ↗</button></footer>
+</main>
+<dialog id="rules-dialog">
+  <form method="dialog"><button class="icon close" aria-label="Закрыть">×</button></form>
+  <span class="eyebrow"><i></i> ПРАВИЛА ИГРЫ</span>
+  <h2>Правила игры «Мандавошки»</h2>
+  <p>У каждого игрока шесть фишек. За ход бросают два шестигранных кубика и разыгрывают их по одному.</p>
+  <ol>
+    <li><strong>Зарядка, выход и выкуп.</strong> Все фишки начинают в зоне «Свои» без заряда. Первая шестёрка переводит выбранную фишку в «Готовы», другой кубик отдельным действием выводит её сразу на клетку с этим номером: 1 — на первую, 2 — на вторую и так далее. За шестёрку можно также выкупить пленную фишку. Она возвращается в свою базу без заряда и снова проходит оба этапа.</li>
+    <li><strong>Компенсация.</strong> После завершения броска выкупившего игрока бывший пленитель может пройти ровно шесть клеток или вывести готовую фишку на шестую клетку. Если оба варианта недоступны, объявляется бесплатный выкуп. Затем игра возвращается к обычной очереди.</li>
+    <li><strong>Оба кубика и дубль.</strong> Если можно разыграть обе кости, необходимо это сделать. Игра проверяет оба порядка и распределение между фишками. При дубле после завершения хода бросьте оба кубика снова.</li>
+    <li><strong>Пленение и блоки.</strong> На клетке может стоять только одна фишка. На занятую соперником клетку можно приземлиться, если разрешено взять его фишку в плен. Через занятую клетку нельзя пройти, даже если там всего одна своя фишка. Это касается и промежуточных клеток при переходе через центр. Фишка, взявшая пленника, больше не ходит теми же кубиками. Бонуса за пленение нет.</li>
+    <li><strong>Направление и безопасный домик.</strong> Все команды идут против часовой стрелки. С клетки ⇥, примыкающей к двери домика, можно добровольно зайти в боковой домик ⌂ без расхода кубика. Внутри помещается одна фишка, которую нельзя пленить. Занятая клетка ⇥ блокирует выход. При свободном проходе первый шаг ведёт на следующую клетку за домиком, отмеченную стрелкой ⇢, остальные шаги продолжаются по маршруту.</li>
+    <li><strong>Центр.</strong> Четыре тёмных угла входят в кольцо. На углу можно выбрать обычный ход или срез вперёд за 1 (прямой) или 3 (диагональный). Занятые промежуточные клетки блокируют срез. Переходы на уже пройденную часть личного маршрута запрещены.</li>
+    <li><strong>Зоны базы.</strong> В зоне «Свои» стоят фишки, которые ещё не вышли. Фишки в зоне «Готовы» уже заряжены и могут выйти на поле за любое значение кубика. Вход расходует только этот кубик. Захваченные фишки остаются в зоне «Пленные» с номером и цветом своей команды до выкупа.</li>
+    <li><strong>Финиш и победа.</strong> Фишка доходит по кольцу до клетки ⌂ на внешнем краю своего луча и оттуда движется к центру по пяти внутренним клеткам. Вход входит в общее кольцо. Через свободный вход можно пройти. Занятый вход перекрывает путь, а точное попадание позволяет срубить соперника. Победа наступает, когда пять своих фишек стоят внутри и шестая занимает вход. Заполняйте дорожку с дальнего конца, чтобы свои фишки не перекрыли путь.</li>
+    <li><strong>Таймер.</strong> Если время истекло, игра автоматически бросает кубики или выполняет допустимое действие, в том числе компенсационный ход. После действия таймер запускается заново.</li>
+  </ol>
+</dialog>
+<dialog id="exit-dialog"><form method="dialog"><h2>Выйти из партии?</h2><p>В онлайн-партии ваши фишки перейдут боту.</p><div class="actions"><button class="secondary" value="cancel">Остаться</button><button class="primary" value="leave">Выйти</button></div></form></dialog>
+<dialog id="choice-dialog"><form method="dialog"><button class="icon close" aria-label="Закрыть">×</button></form><h2>Выберите ход</h2><div class="choice-list actions"></div></dialog>
+<template id="landing">
+  <div class="play-card"><div class="pill-icon">♟</div><h2>Начать игру</h2><p>Соберите друзей за одним столом или потренируйтесь с ботами.</p>
+  <form id="entry"><label for="name">Ваше имя</label><input id="name" required maxlength="24" placeholder="Как к вам обращаться?" autocomplete="nickname">
+    <label for="seat-color">Цвет</label><select id="seat-color"><option value="">Любой свободный</option><option value="0">● Красный</option><option value="1">▲ Зелёный</option><option value="2">◆ Жёлтый</option><option value="3">■ Синий</option></select>
+    <div id="join-fields" hidden><label for="code">Код комнаты</label><input id="code" maxlength="5" placeholder="Например, A7K3P" autocomplete="off" autocapitalize="characters"></div>
+    <div class="actions">
+      <button class="primary" id="create" value="create"><span>＋</span> Создать комнату <b>→</b></button>
+      <button class="secondary" id="join" value="join"><span>↪</span> Войти по коду <b>→</b></button>
+      <button class="secondary" value="training"><span>◇</span> Играть локально <b>→</b></button>
+    </div>
+    <div id="training-fields" hidden>
+      <label for="local-mode">Режим</label><select id="local-mode"><option value="people">За одним устройством</option><option value="bots">Тренировка с ботами</option></select>
+      <label for="bot-count">Всего игроков</label><select id="bot-count"><option value="2">2 игрока</option><option value="3">3 игрока</option><option value="4">4 игрока</option></select>
+      <div id="local-names"><input id="local-name-1" aria-label="Имя второго игрока" placeholder="Игрок 2" maxlength="24"><input id="local-name-2" aria-label="Имя третьего игрока" placeholder="Игрок 3" maxlength="24"><input id="local-name-3" aria-label="Имя четвёртого игрока" placeholder="Игрок 4" maxlength="24"></div>
+      <label class="check"><input id="local-random" type="checkbox">Случайный первый игрок</label>
+      <button class="primary" value="local">Начать локальную партию <b>→</b></button>
+    </div>
+  </form><p class="error" role="alert"></p></div>
+  <div class="tip"><span>✦</span><div><strong>Здесь решает каждый ход</strong><p>Выводите фишки с базы, стройте блоки и ищите короткий путь к победе.</p></div></div>
+</template>
+</body>
+</html>
